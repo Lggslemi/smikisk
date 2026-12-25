@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio - Smikisk</title>
+  <meta name="description" content="Smikisk: piezas especiales para mujeres que brillan. Vestidos, conjuntos, bodys y tops. Compra por WhatsApp y paga contra entrega.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Smikisk">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Smikisk | Moda femenina">
+  <meta property="og:description" content="Smikisk: piezas especiales para mujeres que brillan. Vestidos, conjuntos, bodys y tops. Compra por WhatsApp y paga contra entrega.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta name="theme-color" content="#7a1f2b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/pedido.js" defer></script>
+</head>
+<body>
+  <input type="checkbox" id="menu" class="menu-check">
+  <!-- Header -->
+  <header class="header header--transparente">
+    <div class="header__interior">
+      <label for="menu" class="menu-boton" aria-label="Abrir menú"><svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></label>
+      <a href="index.html" class="header__logo"><img src="img/logo.png" alt="Smikisk - Boutique en línea" width="61" height="42"></a>
+      <nav class="nav" aria-label="Menú principal">
+        <label for="menu" class="menu-cerrar" aria-label="Cerrar menú">&times;</label>
+        <ul class="nav__lista">
+          <li class="nav__item nav__item--activo"><a href="index.html">INICIO</a></li>
+          <li class="nav__item"><a href="categoria.html#cat-conjuntos">CONJUNTOS</a></li>
+          <li class="nav__item"><a href="categoria.html#cat-bodys">BODYS</a></li>
+          <li class="nav__item"><a href="categoria.html#cat-vestidos">VESTIDOS</a></li>
+          <li class="nav__item"><a href="categoria.html#cat-tops">TOPS</a></li>
+          <li class="nav__item"><a href="categoria.html">NUEVA COLECCIÓN</a></li>
+          <li class="nav__item"><a href="index.html#como-comprar">CÓMO COMPRAR</a></li>
+        </ul>
+      </nav>
+      <div class="header__iconos">
+        <a href="pedido.html" class="header__pedido" aria-label="Ver mi pedido" hidden>Mi pedido <span class="header__pedido-n"></span></a>
+        <a href="#" aria-label="Buscar"><img src="img/iconos/busqueda.png" alt=""></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Banner principal -->
+    <section class="hero" aria-label="Banner principal">
+      <a href="categoria.html" class="hero__slide hero__slide--claro">
+        <picture>
+          <source media="(max-width: 900px)" srcset="img/banner/home-1-movil.jpg">
+          <img src="img/banner/home-1.jpg" alt="Modelo con vestido celeste de Smikisk" width="1920" height="753">
+        </picture>
+        <div class="hero__texto">
+          <p class="hero__sub">Nueva colección</p>
+          <h1 class="hero__titulo">Piezas especiales<br>para mujeres que brillan</h1>
+          <span class="hero__boton">Ver colección</span>
+        </div>
+      </a>
+      <a href="categoria.html#cat-tops" class="hero__slide hero__slide--oscuro">
+        <picture>
+          <source media="(max-width: 900px)" srcset="img/banner/favoritos-movil.jpg">
+          <img src="img/banner/favoritos.jpg" alt="Corset de encaje Smikisk" width="1920" height="753">
+        </picture>
+        <div class="hero__texto">
+          <p class="hero__sub">Encaje y detalles</p>
+          <p class="hero__titulo">Corsets que<br>enamoran</p>
+          <span class="hero__boton">Ver tops</span>
+        </div>
+      </a>
+      <div class="hero__puntos"><span></span><span></span></div>
+    </section>
+
+    <!-- Lo más nuevo -->
+    <section class="novedades">
+      <div class="contenedor">
+        <h2 class="titulo-seccion">Novedades</h2>
+        <div class="carrusel">
+        <article class="producto" data-slug="vestido-camisola" data-cat="vestidos">
+          <a href="producto.html#p-vestido-camisola" class="producto__imagen"><img src="img/productos/vestido-camisola.webp" alt="Camisola Glamine Beige" loading="lazy" width="416" height="624"></a>
+          <h2 class="producto__nombre"><a href="producto.html#p-vestido-camisola">Camisola Glamine Beige</a></h2>
+          <p class="producto__precio">$ 185.000</p>
+        </article>
+        <article class="producto" data-slug="conjunto-marron" data-cat="conjuntos">
+          <a href="producto.html#p-conjunto-marron" class="producto__imagen"><img src="img/productos/conjunto-marron.webp" alt="Conjunto Elegante Marrón" loading="lazy" width="416" height="624"></a>
+          <h2 class="producto__nombre"><a href="producto.html#p-conjunto-marron">Conjunto Elegante Marrón</a></h2>
+          <p class="producto__precio">$ 230.000</p>
+        </article>
+        <article class="producto" data-slug="conjunto-blanco" data-cat="conjuntos">
+          <a href="producto.html#p-conjunto-blanco" class="producto__imagen"><img src="img/productos/conjunto-blanco.webp" alt="Conjunto Top Blanco" loading="lazy" width="416" height="624"></a>
+          <h2 class="producto__nombre"><a href="producto.html#p-conjunto-blanco">Conjunto Top Blanco</a></h2>
+          <p class="producto__precio">$ 220.000</p>
+        </article>
+        <article class="producto" data-slug="body-albaricoque" data-cat="bodys">
+          <a href="producto.html#p-body-albaricoque" class="producto__imagen"><img src="img/productos/body-albaricoque.webp" alt="Body Escote Albaricoque" loading="lazy" width="416" height="624"></a>
+          <h2 class="producto__nombre"><a href="producto.html#p-body-albaricoque">Body Escote Albaricoque</a></h2>
+          <p class="producto__precio">$ 130.000</p>
+        </article>
+        <article class="producto" data-slug="body-encaje-cafe" data-cat="bodys">
+          <a href="producto.html#p-body-encaje-cafe" class="producto__imagen"><img src="img/productos/body-encaje-cafe.webp" alt="Body de Encaje Café" loading="lazy" width="416" height="624"></a>
+          <h2 class="producto__nombre"><a href="producto.html#p-body-encaje-cafe">Body de Encaje Café</a></h2>
+          <p class="producto__precio">$ 140.000</p>
+        </article>
+        <article class="producto" data-slug="vestido-negro" data-cat="vestidos">
+          <a href="producto.html#p-vestido-negro" class="producto__imagen"><img src="img/productos/vestido-negro.webp" alt="Vestido Mini Negro" loading="lazy" width="416" height="624"></a>
+          <h2 class="producto__nombre"><a href="producto.html#p-vestido-negro">Vestido Mini Negro</a></h2>
+          <p class="producto__precio">$ 160.000</p>
+        </article>
+        <article class="producto" data-slug="vestido-azul" data-cat="vestidos">
+          <a href="producto.html#p-vestido-azul" class="producto__imagen"><img src="img/productos/vestido-azul.webp" alt="Vestido Drapeado Azul" loading="lazy" width="416" height="624"></a>
+          <h2 class="producto__nombre"><a href="producto.html#p-vestido-azul">Vestido Drapeado Azul</a></h2>
+          <p class="producto__precio">$ 210.000</p>
+        </article>
+        <article class="producto" data-slug="top-corset-durazno" data-cat="tops">
+          <a href="producto.html#p-top-corset-durazno" class="producto__imagen"><img src="img/productos/top-corset-durazno.webp" alt="Corset de Encaje Durazno" loading="lazy" width="416" height="624"></a>
+          <h2 class="producto__nombre"><a href="producto.html#p-top-corset-durazno">Corset de Encaje Durazno</a></h2>
+          <p class="producto__precio">$ 120.000</p>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Franja de marca -->
+    <section class="marca" aria-label="Smikisk">
+      <img class="marca__logo" src="img/logo-blanco.png" alt="" width="438" height="300" loading="lazy">
+      <p class="marca__frase">Moda que te hace brillar</p>
+    </section>
+
+    <!-- Categorías -->
+    <section class="categorias">
+      <div class="contenedor">
+        <h2 class="titulo-seccion">Categorías</h2>
+        <div class="categorias__grid">
+          <a href="categoria.html#cat-vestidos" class="categoria-tile"><img src="img/categorias/vestidos.jpg" alt="Para brillar" loading="lazy"><div class="categoria-tile__texto"><div class="categoria-tile__titulo">Para brillar</div><span class="categoria-tile__ver">Ver todo</span></div></a>
+          <a href="categoria.html#cat-conjuntos" class="categoria-tile"><img src="img/categorias/conjuntos.jpg" alt="Sets" loading="lazy"><div class="categoria-tile__texto"><div class="categoria-tile__titulo">Sets</div><span class="categoria-tile__ver">Ver todo</span></div></a>
+          <a href="categoria.html#cat-bodys" class="categoria-tile"><img src="img/categorias/bodys.jpg" alt="Bodys" loading="lazy"><div class="categoria-tile__texto"><div class="categoria-tile__titulo">Bodys</div><span class="categoria-tile__ver">Ver todo</span></div></a>
+          <a href="categoria.html#cat-tops" class="categoria-tile"><img src="img/categorias/tops.jpg" alt="Tops" loading="lazy"><div class="categoria-tile__texto"><div class="categoria-tile__titulo">Tops</div><span class="categoria-tile__ver">Ver todo</span></div></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nueva colección -->
+    <section class="coleccion">
+      <video autoplay muted loop playsinline poster="img/banner/nuevos-productos.jpg">
+        <source src="video/nuevos-productos.mp4" type="video/mp4">
+      </video>
+      <div class="coleccion__texto">
+        <h2 class="coleccion__titulo">Nuevos productos</h2>
+        <a href="categoria.html" class="boton-borde">Ver lo nuevo</a>
+      </div>
+    </section>
+
+    <!-- Cómo comprar -->
+    <section class="como" id="como-comprar">
+      <div class="contenedor">
+        <h2 class="titulo-seccion">Cómo comprar</h2>
+        <p class="como__sub">Es muy fácil: sin registrarte y sin pagar en la página. Todo se confirma por WhatsApp.</p>
+        <ol class="como__pasos">
+          <li><span class="como__num">01</span><h3>Elige tu prenda</h3><p>Escoge tu talla y toca “Comprar”. Puedes agregar todas las prendas que quieras.</p></li>
+          <li><span class="como__num">02</span><h3>Completa tu pedido</h3><p>Escribe tus datos de entrega: nombre, teléfono y dirección.</p></li>
+          <li><span class="como__num">03</span><h3>Envíalo por WhatsApp</h3><p>Te confirmamos la disponibilidad y tú eliges: pago contra entrega o anticipado.</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__cta">
+      <div class="contenedor footer__cta-fila">
+        <div>
+          <p class="footer__cta-titulo">¿Buscas algo especial?</p>
+          <p class="footer__cta-texto">Escríbenos por WhatsApp y te ayudamos a elegir tu pieza y tu talla.</p>
+        </div>
+        <a class="footer__cta-boton" href="https://wa.me/573000000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.66.15-.2.3-.76.96-.93 1.16-.17.2-.34.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.66-1.6-.91-2.19-.24-.58-.48-.5-.66-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.46 9.46 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47a9.47 9.47 0 0 1 9.47 9.48c0 5.22-4.25 9.47-9.47 9.47zM20.1 3.9A11.33 11.33 0 0 0 12.04.56C5.76.56.65 5.67.65 11.95c0 2 .52 3.96 1.52 5.69L.55 23.44l5.94-1.56a11.4 11.4 0 0 0 5.45 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.05z"/></svg><span>Escribir por WhatsApp</span></a>
+      </div>
+    </div>
+    <div class="contenedor footer__grid">
+      <div class="footer__marca">
+        <a href="index.html" aria-label="Smikisk, ir al inicio"><img class="footer__logo" src="img/logo.png" alt="Smikisk" width="438" height="300" loading="lazy"></a>
+        <p class="footer__texto">Compra fácil por WhatsApp: elige tu pieza, escríbenos con tu talla y paga contra entrega o de forma anticipada.</p>
+        <div class="footer__redes">
+          <a href="https://wa.me/573000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.66.15-.2.3-.76.96-.93 1.16-.17.2-.34.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.66-1.6-.91-2.19-.24-.58-.48-.5-.66-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.46 9.46 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47a9.47 9.47 0 0 1 9.47 9.48c0 5.22-4.25 9.47-9.47 9.47zM20.1 3.9A11.33 11.33 0 0 0 12.04.56C5.76.56.65 5.67.65 11.95c0 2 .52 3.96 1.52 5.69L.55 23.44l5.94-1.56a11.4 11.4 0 0 0 5.45 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.05z"/></svg></a>
+          <a href="#" aria-label="Instagram @smikisk"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.64-.07-4.85s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer__titulo">Tienda</h3>
+        <ul class="footer__lista">
+          <li><a href="categoria.html#cat-vestidos">Vestidos</a></li>
+          <li><a href="categoria.html#cat-conjuntos">Conjuntos</a></li>
+          <li><a href="categoria.html#cat-bodys">Bodys</a></li>
+          <li><a href="categoria.html#cat-tops">Tops</a></li>
+          <li><a href="categoria.html">Nueva colección</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer__titulo">Contacto</h3>
+        <ul class="footer__lista footer__lista--contacto">
+          <li><a href="https://wa.me/573000000000" target="_blank" rel="noopener"><span class="icono-circulo"><svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.66.15-.2.3-.76.96-.93 1.16-.17.2-.34.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.66-1.6-.91-2.19-.24-.58-.48-.5-.66-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.46 9.46 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47a9.47 9.47 0 0 1 9.47 9.48c0 5.22-4.25 9.47-9.47 9.47zM20.1 3.9A11.33 11.33 0 0 0 12.04.56C5.76.56.65 5.67.65 11.95c0 2 .52 3.96 1.52 5.69L.55 23.44l5.94-1.56a11.4 11.4 0 0 0 5.45 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.05z"/></svg></span>(+57) 300 000 0000</a></li>
+          <li><a href="#"><span class="icono-circulo"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.64-.07-4.85s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></span>@smikisk</a></li>
+        </ul>
+        <p class="footer__nota">Atención y pedidos por WhatsApp.</p>
+      </div>
+      <div>
+        <h3 class="footer__titulo">Medios de pago</h3>
+        <div class="footer__pagos">
+          <img class="medios-pago" src="img/medios-de-pago.webp" alt="Medios de pago: Bancolombia, Nequi, PSE, DaviPlata, Nu y Bre-B" width="1400" height="162" loading="lazy">
+        </div>
+        <p class="footer__nota">Pago contra entrega o anticipado.</p>
+      </div>
+    </div>
+    <div class="footer__inferior">
+      <div class="contenedor footer__inferior-fila">
+        <p class="footer__copy">Copyright 2026 © Smikisk. | Todos los derechos reservados</p>
+        <p class="footer__copy">Pagos seguros</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
