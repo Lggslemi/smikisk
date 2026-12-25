@@ -1,12 +1,22 @@
-/* Smikisk - Pedido por WhatsApp
-   Guarda las prendas elegidas en el navegador (localStorage), arma el mensaje
-   y abre WhatsApp. No hay servidor: los datos personales NO se guardan,
-   solo viajan en el mensaje cuando la persona pulsa "Finalizar". */
+/* Smikisk - País + pedido por WhatsApp
+   - Recuerda el país elegido (Colombia / España) en el navegador.
+   - Guarda las prendas elegidas (localStorage), arma el mensaje y abre WhatsApp.
+   No hay servidor: los datos personales NO se guardan, solo viajan en el mensaje
+   cuando la persona pulsa "Finalizar". */
 (function () {
   'use strict';
 
-  var NUMERO = '573000000000';      // <- cambiar por el WhatsApp real (con 57 delante)
-  var CLAVE = 'smikisk_pedido_v1';
+  /* ===== Ajustes del negocio (cambiar aquí) ===== */
+  var NUMEROS = {
+    co: '573000000000',   // <- WhatsApp real de Colombia (con 57 delante)
+    es: '34600000000'     // <- WhatsApp real de España (con 34 delante)
+  };
+  var NOMBRE_PAIS = { co: 'Colombia', es: 'España' };
+  var CIUDAD_CONTRA_ENTREGA = 'cartagena';  // contra entrega solo en esta ciudad (Colombia)
+  /* ============================================== */
+
+  var CLAVE = 'smikisk_pedido_v2';
+  var CLAVE_PAIS = 'smikisk_pais';
   var DIAS = 7;                     // el pedido caduca solo a los 7 días
   var MAX_CANT = 9;
 
@@ -15,7 +25,7 @@
     try { var k = '__smk'; localStorage.setItem(k, '1'); localStorage.removeItem(k); return true; }
     catch (e) { return false; }
   }
-  if (!almacenOk()) { return; }     // sin almacenamiento: los botones funcionan como antes (WhatsApp directo)
+  if (!almacenOk()) { return; }     // sin almacenamiento: todo funciona como antes (WhatsApp directo)
 
   function vacio() { return { items: [], ts: Date.now(), enviado: false }; }
   function leer() {
@@ -31,19 +41,69 @@
     try { localStorage.setItem(CLAVE, JSON.stringify(d)); } catch (e) { /* nada */ }
   }
   function cantidad(d) { return d.items.reduce(function (a, i) { return a + i.cant; }, 0); }
-  function total(d) { return d.items.reduce(function (a, i) { return a + i.precio * i.cant; }, 0); }
 
   /* ---------- utilidades ---------- */
-  function dinero(n) { return '$ ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
-  function tallaTxt(t) { return t === 'Por confirmar' ? 'por confirmar' : t; }
+  function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
   function esc(t) {
     return String(t).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function $(sel, ctx) { return (ctx || document).querySelector(sel); }
-  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+  function tallaTxt(t) { return t === 'Por confirmar' ? 'por confirmar' : t; }
+  function sinTildes(t) { return String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
 
+  /* ---------- país ---------- */
+  function pais() { return document.documentElement.getAttribute('data-pais') === 'es' ? 'es' : 'co'; }
+  var alCambiarPais = [];
+  function fijarPais(p) {
+    p = p === 'es' ? 'es' : 'co';
+    try { localStorage.setItem(CLAVE_PAIS, p); } catch (e) { /* nada */ }
+    document.documentElement.setAttribute('data-pais', p);
+    document.documentElement.classList.remove('sin-pais');
+    actualizarEnlacesWa();
+    alCambiarPais.forEach(function (fn) { fn(); });
+  }
+  function actualizarEnlacesWa() {
+    $$('a[data-wa]').forEach(function (a) { a.href = 'https://wa.me/' + NUMEROS[pais()]; });
+  }
+
+  function dinero(n) {
+    if (pais() === 'es') { return String(n).replace('.', ',') + ' €'; }
+    return '$ ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+  function precioDe(it) {
+    var p = it.precio || {};
+    return pais() === 'es' ? (p.es || 0) : (p.co || 0);
+  }
+  function total(d) { return d.items.reduce(function (a, i) { return a + precioDe(i) * i.cant; }, 0); }
+
+  function iniciarPais() {
+    actualizarEnlacesWa();
+
+    /* botones de elegir país (bienvenida, selector del header, aviso) */
+    document.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-pais]');
+      if (b && b.tagName === 'BUTTON') {
+        fijarPais(b.getAttribute('data-pais'));
+        var det = b.closest('details'); if (det) { det.removeAttribute('open'); }
+        return;
+      }
+      var ok = ev.target.closest('[data-pais-ok]');
+      if (ok) { fijarPais(pais()); return; }
+      /* cerrar el selector al tocar fuera */
+      $$('details.pais-sel[open]').forEach(function (d) { if (!d.contains(ev.target)) { d.removeAttribute('open'); } });
+    });
+
+    /* pantalla de bienvenida: el foco empieza en el primer botón */
+    var bien = $('#bienvenida');
+    if (bien && document.documentElement.classList.contains('sin-pais')) {
+      var primero = $('.bienvenida__btn', bien);
+      if (primero) { primero.focus(); }
+    }
+  }
+
+  /* ---------- pedido (almacén) ---------- */
   function agregar(prod, talla) {
     var d = leer();
     d.enviado = false;
@@ -57,6 +117,12 @@
     }
     guardar(d);
     return d;
+  }
+  function leerPrecio(el) {
+    return {
+      co: parseInt(el.getAttribute('data-precio'), 10) || 0,
+      es: parseFloat(el.getAttribute('data-precio-es')) || 0
+    };
   }
 
   /* ---------- enlace "Mi pedido (n)" en el header ---------- */
@@ -98,7 +164,7 @@
         agregar({
           slug: f.getAttribute('data-slug'),
           nombre: f.getAttribute('data-nombre'),
-          precio: parseInt(f.getAttribute('data-precio'), 10),
+          precio: leerPrecio(f),
           img: f.getAttribute('data-img'),
           tallas: (f.getAttribute('data-tallas') || '').split(',').filter(Boolean)
         }, talla);
@@ -118,13 +184,31 @@
     var aviso = $('#aviso-enviado');
     var form = $('#form-pedido');
     var err = $('#pedido-error');
+    var ciudad = form.elements.ciudad;
+    var ce = $('#pago-ce'), an = $('#pago-an'), nota = $('#pago-nota');
+
+    /* ---- reglas de pago por país / ciudad ---- */
+    function reglasPago() {
+      if (pais() === 'es') {
+        ce.disabled = true; an.checked = true;
+        nota.textContent = 'Al confirmar tu pedido por WhatsApp te indicamos cómo pagar y el costo del envío a España.';
+        return;
+      }
+      var esCE = sinTildes(ciudad.value).indexOf(CIUDAD_CONTRA_ENTREGA) !== -1;
+      ce.disabled = !esCE;
+      if (!esCE && ce.checked) { an.checked = true; }
+      nota.textContent = esCE
+        ? 'En Cartagena puedes pagar contra entrega o de forma anticipada.'
+        : 'El pago contra entrega es solo para Cartagena. En el resto del país el pago es anticipado y te enviamos las opciones por WhatsApp.';
+    }
+    ciudad.addEventListener('input', reglasPago);
 
     function pintar(resaltar) {
       var d = leer();
-      var vacio = d.items.length === 0;
-      main.setAttribute('data-estado', vacio ? 'vacio' : 'con-items');
-      vacioMsg.hidden = !vacio;
-      aviso.hidden = !(d.enviado && !vacio);
+      var sinItems = d.items.length === 0;
+      main.setAttribute('data-estado', sinItems ? 'vacio' : 'con-items');
+      vacioMsg.hidden = !sinItems;
+      aviso.hidden = !(d.enviado && !sinItems);
 
       cont.innerHTML = d.items.map(function (it, idx) {
         var sel;
@@ -141,7 +225,7 @@
           '<div class="linea__info">' +
             '<a class="linea__nombre" href="producto.html#p-' + esc(it.slug) + '">' + esc(it.nombre) + '</a>' +
             sel +
-            '<p class="linea__precio">' + dinero(it.precio) + '</p>' +
+            '<p class="linea__precio">' + dinero(precioDe(it)) + '</p>' +
           '</div>' +
           '<div class="linea__cant" aria-label="Cantidad">' +
             '<button type="button" class="js-menos" data-i="' + idx + '" aria-label="Quitar una unidad">&minus;</button>' +
@@ -155,9 +239,11 @@
       totalEl.textContent = dinero(total(d));
       cantEl.textContent = cantidad(d) + (cantidad(d) === 1 ? ' prenda' : ' prendas');
       $('#vaciar-confirmar').hidden = true;
-      $('#vaciar-abrir').hidden = vacio;
+      $('#vaciar-abrir').hidden = sinItems;
+      reglasPago();
       pintarChip();
     }
+    alCambiarPais.push(function () { pintar(); });
 
     /* acciones sobre las líneas */
     cont.addEventListener('click', function (ev) {
@@ -189,9 +275,7 @@
     $('#vaciar-no').addEventListener('click', function () {
       $('#vaciar-abrir').hidden = false; $('#vaciar-confirmar').hidden = true;
     });
-    $('#vaciar-si').addEventListener('click', function () {
-      guardar(vacio()); pintar();
-    });
+    $('#vaciar-si').addEventListener('click', function () { guardar(vacio()); pintar(); });
 
     /* aviso "¿Ya enviaste tu pedido?" */
     $('#nuevo-pedido').addEventListener('click', function () { guardar(vacio()); pintar(); });
@@ -216,7 +300,7 @@
         var d = agregar({
           slug: card.getAttribute('data-slug'),
           nombre: card.getAttribute('data-nombre'),
-          precio: parseInt(card.getAttribute('data-precio'), 10),
+          precio: leerPrecio(card),
           img: card.getAttribute('data-img'),
           tallas: tallas
         }, talla);
@@ -240,24 +324,29 @@
         err.textContent = 'Tu pedido está vacío. Agrega al menos una prenda.';
         err.hidden = false; return;
       }
-      var v = function (n) { return form.elements[n].value.trim(); };
-      var pago = $('input[name="pago"]:checked', form).value;
+      reglasPago();
+      var p = pais();
+      var v = function (n) { return form.elements[n] ? form.elements[n].value.trim() : ''; };
+      var pagoEl = $('input[name="pago"]:checked', form);
+      if (!pagoEl) { an.checked = true; pagoEl = an; }
       var lineas = d.items.map(function (i) {
-        return i.cant + ' × ' + i.nombre + ' – talla ' + tallaTxt(i.talla) + ' – ' + dinero(i.precio * i.cant);
+        return i.cant + ' × ' + i.nombre + ' – talla ' + tallaTxt(i.talla) + ' – ' + dinero(precioDe(i) * i.cant);
       });
-      var msg = 'Hola Smikisk, quiero hacer este pedido:\n\n' +
+      var msg = 'Hola Smikisk, quiero hacer este pedido (' + NOMBRE_PAIS[p] + '):\n\n' +
         lineas.join('\n') + '\n\n' +
         'Total estimado: ' + dinero(total(d)) + ' (sin envío)\n\n' +
         'Datos de entrega:\n' +
+        'País: ' + NOMBRE_PAIS[p] + '\n' +
         'Nombre: ' + v('nombre') + '\n' +
         'Teléfono: ' + v('telefono') + '\n' +
-        'Ciudad: ' + v('ciudad') + '\n' +
+        'Ciudad' + (p === 'es' ? ' y provincia' : '') + ': ' + v('ciudad') + '\n' +
+        (p === 'es' && v('cp') ? 'Código postal: ' + v('cp') + '\n' : '') +
         'Dirección: ' + v('direccion') + '\n' +
         (v('notas') ? 'Notas: ' + v('notas') + '\n' : '') +
-        'Medio de pago: ' + pago + '\n\n' +
+        'Medio de pago: ' + pagoEl.value + '\n\n' +
         'Quedo pendiente de la confirmación de disponibilidad. ¡Gracias!';
       d.enviado = true; guardar(d);
-      var url = 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(msg);
+      var url = 'https://wa.me/' + NUMEROS[p] + '?text=' + encodeURIComponent(msg);
       var w = window.open(url, '_blank', 'noopener');
       if (!w) { window.location.href = url; }
       pintar();
@@ -266,7 +355,7 @@
     pintar();
   }
 
-  function listo() { pintarChip(); iniciarProducto(); iniciarPedido(); }
+  function listo() { iniciarPais(); pintarChip(); iniciarProducto(); iniciarPedido(); }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', listo); }
   else { listo(); }
 })();

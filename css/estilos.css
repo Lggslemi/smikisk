@@ -1527,3 +1527,108 @@ main:not(:has(.ficha:target)) > .ficha:first-of-type ~ .recomendados [data-slug=
 @media (min-width: 601px) and (max-width: 699px) {
   .galeria, .resumen { max-width: 520px; margin-left: auto; margin-right: auto; }
 }
+
+
+/* =========================================================
+   PAÍS: Colombia / España
+   ========================================================= */
+html[data-pais="es"] .solo-co { display: none !important; }
+html:not([data-pais="es"]) .solo-es { display: none !important; }
+.pr-es { display: none; }
+html[data-pais="es"] .pr-co { display: none; }
+html[data-pais="es"] .pr-es { display: inline; }
+.form-pedido__pago-nota { font-size: 12.5px; line-height: 1.55; color: var(--gris); margin-top: 6px; }
+.form-pedido .opcion small { color: var(--gris); font-size: 12px; }
+.form-pedido .opcion input:disabled + * , .form-pedido .opcion:has(input:disabled) { opacity: .55; cursor: not-allowed; }
+
+/* Selector de país en el header */
+.pais-sel { position: relative; margin-right: 16px; }
+.pais-sel summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; color: var(--negro);
+  padding: 6px 2px;
+}
+.pais-sel summary::-webkit-details-marker { display: none; }
+.pais-sel summary svg { width: 10px; height: 7px; transition: transform .2s; }
+.pais-sel[open] summary svg { transform: rotate(180deg); }
+.pais-sel__corto { display: none; }
+.pais-sel__menu {
+  position: absolute; right: 0; top: calc(100% + 10px); min-width: 170px; z-index: 80;
+  background: #fff; border: 1px solid var(--linea); box-shadow: 0 12px 30px rgba(0,0,0,.1); padding: 6px 0;
+}
+.pais-sel__op { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 10px 18px; font: inherit; font-size: 14px; color: var(--texto); cursor: pointer; }
+.pais-sel__op:hover { background: var(--crema-claro); color: var(--vino); }
+html[data-pais="co"] .pais-sel__op[data-pais="co"], html[data-pais="es"] .pais-sel__op[data-pais="es"] { color: var(--vino); font-weight: 500; }
+
+/* Franja de aviso en páginas internas (primera visita sin país elegido) */
+.aviso-pais { display: none; background: var(--crema-claro); border-bottom: 1px solid var(--linea); font-size: 13.5px; color: var(--texto); padding: 10px 20px; align-items: center; justify-content: center; gap: 10px 24px; flex-wrap: wrap; text-align: center; }
+html.sin-pais .aviso-pais { display: flex; }
+.aviso-pais p { margin: 0; }
+.aviso-pais button { background: none; border: 0; padding: 0 6px; font: inherit; font-size: 13.5px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; color: var(--vino); }
+.aviso-pais__ok { color: var(--gris) !important; }
+
+/* Pantalla de bienvenida (solo en el inicio y solo la primera vez) */
+.bienvenida { display: none; }
+html.sin-pais .bienvenida { display: grid; }
+html.sin-pais body:has(.bienvenida) { overflow: hidden; }
+.bienvenida {
+  position: fixed; inset: 0; z-index: 500; grid-template-columns: 1fr 1fr; background: var(--noche); color: #fff;
+  animation: bienvenida-in .6s ease both;
+}
+@keyframes bienvenida-in { from { opacity: 0; } to { opacity: 1; } }
+.bienvenida__mitad { position: relative; background-size: cover; background-position: center; display: grid; place-items: end center; padding: 0 20px 18vh; }
+.bienvenida__mitad::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(10,14,22,.15), rgba(10,14,22,.65)); transition: background .35s; }
+.bienvenida__mitad--co { background-image: url("../img/banner/home-1.jpg"); background-position: 65% center; }
+.bienvenida__mitad--es { background-image: url("../img/banner/favoritos.jpg"); background-position: 78% center; }
+.bienvenida__mitad:hover::before { background: linear-gradient(rgba(10,14,22,.05), rgba(10,14,22,.5)); }
+.bienvenida__btn {
+  position: relative; z-index: 2; background: none; border: 0; color: #fff; cursor: pointer; font: inherit; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 20px;
+}
+.bienvenida__pais { font-size: 40px; font-weight: 300; letter-spacing: 1px; }
+.bienvenida__sub { font-size: 13.5px; font-weight: 300; letter-spacing: .4px; color: rgba(255,255,255,.88); }
+.bienvenida__ir {
+  margin-top: 10px; padding: 12px 34px; border: 1px solid #fff; font-size: 12px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; transition: background .3s, color .3s;
+}
+.bienvenida__btn:hover .bienvenida__ir, .bienvenida__btn:focus-visible .bienvenida__ir { background: #fff; color: var(--negro); }
+.bienvenida__btn:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.bienvenida__centro { position: absolute; z-index: 3; left: 50%; top: 11vh; transform: translateX(-50%); text-align: center; pointer-events: none; width: min(92vw, 520px); }
+.bienvenida__centro img { height: 92px; width: auto; margin: 0 auto 14px; display: block; filter: drop-shadow(0 2px 10px rgba(0,0,0,.35)); }
+.bienvenida__centro h2 { font-size: 26px; font-weight: 300; letter-spacing: 1px; text-shadow: 0 1px 12px rgba(0,0,0,.45); }
+.bienvenida__centro p { font-size: 14px; font-weight: 300; margin-top: 4px; color: rgba(255,255,255,.9); text-shadow: 0 1px 10px rgba(0,0,0,.45); }
+.bienvenida__promo {
+  position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; text-align: center; padding: 16px 20px;
+  background: var(--vino); font-size: 12px; font-weight: 400; letter-spacing: 3px; text-transform: uppercase;
+}
+.bienvenida::after { content: ""; position: absolute; z-index: 2; left: 50%; top: 34vh; bottom: 0; width: 1px; background: rgba(255,255,255,.35); }
+
+@media (max-width: 760px) {
+  .bienvenida { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .bienvenida::after { top: 50%; bottom: auto; left: 0; right: 0; width: auto; height: 1px; }
+  .bienvenida__mitad { padding-bottom: 8vh; }
+  .bienvenida__mitad--co { background-image: url("../img/banner/home-1-movil.jpg"); background-position: center 30%; }
+  .bienvenida__mitad--es { background-image: url("../img/banner/favoritos-movil.jpg"); background-position: center 30%; }
+  .bienvenida__pais { font-size: 30px; }
+  .bienvenida__sub { font-size: 12.5px; }
+  .bienvenida__ir { padding: 10px 26px; margin-top: 4px; }
+  .bienvenida__centro { top: 3.5vh; }
+  .bienvenida__centro img { height: 60px; margin-bottom: 8px; }
+  .bienvenida__centro h2 { font-size: 20px; }
+  .bienvenida__centro p { font-size: 12.5px; }
+  .bienvenida__promo { font-size: 10.5px; letter-spacing: 1.6px; padding: 12px 14px; }
+}
+@media (max-width: 760px) and (max-height: 640px) { .bienvenida__centro p { display: none; } .bienvenida__centro img { height: 44px; } }
+@media (max-width: 480px) {
+  .pais-sel { margin-right: 6px; }
+  .pais-sel__largo { display: none; }
+  .pais-sel__corto { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) { .bienvenida { animation: none; } }
+@media (max-width: 760px) {
+  .bienvenida__centro p { display: none; }
+  .bienvenida__mitad { padding-bottom: 9vh; }
+}
+@media (max-width: 760px) {
+  .pais-sel { position: static; }
+  .pais-sel__menu { right: 14px; top: calc(100% - 6px); }
+}
