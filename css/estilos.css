@@ -1632,3 +1632,9 @@ html.sin-pais body:has(.bienvenida) { overflow: hidden; }
   .pais-sel { position: static; }
   .pais-sel__menu { right: 14px; top: calc(100% - 6px); }
 }
+
+.pedido__gracias { background: #f4faf5; border: 1px solid #cfe6d3; border-left: 4px solid #3f8f55; padding: 20px 24px; margin-bottom: 30px; }
+.pedido__gracias[hidden] { display: none; }
+.pedido__gracias h2 { font-size: 20px; font-weight: 400; color: var(--negro); margin-bottom: 6px; }
+.pedido__gracias p { font-size: 15px; line-height: 1.7; color: var(--texto); }
+.pedido__gracias strong { letter-spacing: 1px; }

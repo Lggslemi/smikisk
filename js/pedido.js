@@ -13,6 +13,8 @@
   };
   var NOMBRE_PAIS = { co: 'Colombia', es: 'España' };
   var CIUDAD_CONTRA_ENTREGA = 'cartagena';  // contra entrega solo en esta ciudad (Colombia)
+  // Función AWS Lambda que devuelve la confirmación de compra (solo recibe país y nº de prendas)
+  var URL_CONFIRMACION = 'https://jwjuup7qyey2deyugthvnmbbia0laxkb.lambda-url.us-east-1.on.aws/';
   /* ============================================== */
 
   var CLAVE = 'smikisk_pedido_v2';
@@ -173,6 +175,28 @@
     });
   }
 
+  /* ---------- confirmación de compra (AWS Lambda) ---------- */
+  var graciasListo = false;
+  function confirmar(prendas, p) {
+    var caja = $('#gracias');
+    if (!caja) { return; }
+    var txt = $('#gracias-texto'), ref = $('#gracias-ref'), refCaja = $('#gracias-ref-caja');
+    graciasListo = true;
+    caja.hidden = false;
+    refCaja.hidden = true;
+    txt.textContent = 'Un momento, estamos confirmando tu pedido…';
+    var final = function (t, r) { txt.textContent = t; if (r) { ref.textContent = r; refCaja.hidden = false; } };
+    var respaldo = '¡Gracias por tu compra en Smikisk! Te escribiremos por WhatsApp para confirmar tu pedido.';
+    try {
+      fetch(URL_CONFIRMACION, {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ pais: p, prendas: prendas })
+      }).then(function (r) { return r.json(); })
+        .then(function (j) { if (j && j.ok) { final(j.mensaje, j.referencia); } else { final(respaldo); } })
+        .catch(function () { final(respaldo); });
+    } catch (e) { final(respaldo); }
+  }
+
   /* ---------- página del pedido ---------- */
   function iniciarPedido() {
     var cont = $('#pedido-lineas');
@@ -209,6 +233,7 @@
       main.setAttribute('data-estado', sinItems ? 'vacio' : 'con-items');
       vacioMsg.hidden = !sinItems;
       aviso.hidden = !(d.enviado && !sinItems);
+      var gr = $('#gracias'); if (gr) { gr.hidden = !(d.enviado && !sinItems && graciasListo); }
 
       cont.innerHTML = d.items.map(function (it, idx) {
         var sel;
@@ -350,6 +375,7 @@
       var w = window.open(url, '_blank', 'noopener');
       if (!w) { window.location.href = url; }
       pintar();
+      confirmar(cantidad(d), p);
     });
 
     pintar();
